@@ -1,0 +1,8 @@
+build*/
+cmake-build-*/
+.vscode/
+.idea/
+*.geode
+*.o
+compile_commands.json
+.cache/

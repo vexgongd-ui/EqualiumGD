@@ -1,0 +1,63 @@
+{
+	"geode": "5.11.2",
+	"gd": {
+		"android": "2.2081"
+	},
+	"version": "v0.1.0",
+	"id": "equalium",
+	"name": "Equalium",
+	"developer": "Equalium Contributors",
+	"description": "Measurement-first performance toolkit for Geometry Dash Mobile: frame/CPU/GPU profiler, draw-call counter, memory stats and benchmark CSV logging. Changes nothing about rendering or gameplay.",
+	"links": {
+		"source": "https://github.com/your-name/Equalium"
+	},
+	"settings": {
+		"general-title": { "type": "title", "name": "General" },
+		"enabled": {
+			"type": "bool",
+			"default": true,
+			"name": "Enable Equalium",
+			"description": "Master switch. When <cr>off</c>, Equalium's hooks pass straight through to the original game code."
+		},
+		"status-info": {
+			"type": "info",
+			"name": "Optimization status",
+			"description": "This build contains <cg>no render-path optimizations</c> (no batching, no geometry cache). They are not exposed because they are not implemented yet. See docs/OPTIMIZATIONS.md."
+		},
+		"profiler-title": { "type": "title", "name": "Profiler" },
+		"overlay": {
+			"type": "bool",
+			"default": false,
+			"name": "Profiling Overlay",
+			"description": "Show FPS, frame time, CPU time, GPU time (if supported), draw calls and memory. Adds roughly one label draw call."
+		},
+		"overlay-interval-ms": {
+			"type": "int",
+			"default": 500,
+			"min": 100,
+			"max": 5000,
+			"name": "Overlay Refresh (ms)",
+			"description": "How often the overlay text is recomputed."
+		},
+		"gpu-timing": {
+			"type": "bool",
+			"default": false,
+			"name": "GPU Timing (Experimental)",
+			"description": "Uses GL_EXT_disjoint_timer_query when the device supports it. Some drivers are unreliable; automatically disabled for the session on any GL error."
+		},
+		"csv-log": {
+			"type": "bool",
+			"default": false,
+			"name": "Benchmark CSV Log",
+			"description": "Write per-frame measurements to the mod save folder under <cy>benchmarks/</c>. See docs/BENCHMARKS.md."
+		},
+		"actions-title": { "type": "title", "name": "Actions" },
+		"actions": {
+			"type": "button",
+			"buttons": {
+				"restore-original": "Restore Original Behavior",
+				"reset-settings": "Reset Settings"
+			}
+		}
+	}
+}
