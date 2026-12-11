@@ -1,0 +1,26 @@
+name: Unpack Equalium files
+on:
+  push:
+    paths:
+      - 'equalium-files.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip
+        run: |
+          test -f equalium-files.zip
+          rm -rf src docs assets
+          unzip -o equalium-files.zip
+          rm equalium-files.zip
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Unpack Equalium files"
+          git push
